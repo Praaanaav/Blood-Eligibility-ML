@@ -84,9 +84,9 @@ lang_col1, lang_col2 = st.columns([6, 1])
 with lang_col2:
     language = st.selectbox(
         "🌐",
-        options=["en", "es", "fr"],
-        format_func=lambda x: {"en": "English", "es": "Español", "fr": "Français"}[x],
-        index=["en", "es", "fr"].index(st.session_state.language),
+        options=["en", "hi", "ta", "bn"],
+        format_func=lambda x: {"en": "English", "hi": "हिंदी", "ta": "தமிழ்", "bn": "বাংলা"}[x],
+        index=["en", "hi", "ta", "bn"].index(st.session_state.language) if st.session_state.language in ["en", "hi", "ta", "bn"] else 0,
         key="lang_select"
     )
     if language != st.session_state.language:
