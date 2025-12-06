@@ -4,6 +4,16 @@
 
 This is a machine learning-powered web application that predicts blood donation eligibility based on health metrics. The system uses a Random Forest classifier trained on synthetic data reflecting real blood donation criteria, and provides an interactive Streamlit interface for users to input their health information and receive instant eligibility predictions with detailed factor analysis.
 
+## Key Features
+
+- **ML-Powered Prediction**: Random Forest classifier predicts eligibility based on 8 health metrics
+- **Rule-Based Validation**: Ensures predictions follow medical eligibility guidelines
+- **Multi-Language Support**: Available in English, Spanish, and French
+- **PDF Certificate**: Eligible donors can download a certificate
+- **Analytics Dashboard**: View prediction statistics and trends
+- **Model Retraining**: Add verified donor data to improve predictions
+- **PostgreSQL Database**: Stores predictions and training data for persistence
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

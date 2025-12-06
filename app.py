@@ -13,10 +13,12 @@ st.set_page_config(
     layout="wide"
 )
 
-try:
-    init_database()
-except Exception as e:
-    pass
+if 'db_initialized' not in st.session_state:
+    try:
+        init_database()
+        st.session_state.db_initialized = True
+    except Exception as e:
+        st.session_state.db_initialized = False
 
 if 'language' not in st.session_state:
     st.session_state.language = 'en'
