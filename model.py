@@ -124,3 +124,42 @@ def get_eligibility_factors(age, weight, hemoglobin, systolic_bp, diastolic_bp, 
         passed.append(("Last Donation", f"{last_donation_months} months ago - meets minimum wait period (3+ months)"))
     
     return issues, passed
+
+def retrain_model_with_new_data(training_data):
+    """Retrain the model with additional verified data."""
+    X_original, y_original = create_training_data()
+    
+    if training_data and len(training_data) > 0:
+        new_features = []
+        new_labels = []
+        
+        for record in training_data:
+            features = [
+                record['age'],
+                record['weight'],
+                record['hemoglobin'],
+                record['systolic_bp'],
+                record['diastolic_bp'],
+                record['pulse'],
+                record['temperature'],
+                record['last_donation_months']
+            ]
+            new_features.append(features)
+            new_labels.append(1 if record['is_eligible'] else 0)
+        
+        X_new = np.array(new_features)
+        y_new = np.array(new_labels)
+        
+        X_combined = np.vstack([X_original, X_new])
+        y_combined = np.concatenate([y_original, y_new])
+    else:
+        X_combined = X_original
+        y_combined = y_original
+    
+    model = RandomForestClassifier(n_estimators=100, random_state=42, max_depth=10)
+    model.fit(X_combined, y_combined)
+    
+    with open('blood_donation_model.pkl', 'wb') as f:
+        pickle.dump(model, f)
+    
+    return model, len(training_data) if training_data else 0
